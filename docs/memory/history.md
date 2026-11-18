@@ -378,3 +378,17 @@ Después del cierre de caché, Héctor pidió abrir PRIDE a todo público (multi
 
 **Cierre de la sesión 21 (13 nov, tarde):** la calibración P1 (#94–#96) se desplegó con OK y se verificó en producción. Se activó el respaldo diario de Firestore (14 días) y las pruebas de reglas corrieron 11/11 con Java 21 (`scripts/with-java21.sh`, emulador en el puerto 8085). Al intentar el primer login en producción se encontraron dos fallas desde julio: el dominio de App Hosting no estaba autorizado en Firebase Auth (Héctor lo agregó) y la configuración web de Firebase nunca llegaba al navegador. Esa segunda falla rompía login, scouting, picklists e invitaciones y explica los 0 documentos de scouting; se corrigió con el hotfix #99, desplegado y verificado. Héctor entró y solicitó el equipo 30311 desde su cuenta horno3. Agregar ese correo como superadmin (`hotfix/superadmin-horno3`) espera OK.
 
+
+## Sesión 22 — 14 a 17 nov 2026 · Rediseño "Oro", punto de partida, todo con la API de FIRST, consola de superadmin y Salud del robot
+
+**Producción al cierre: `main` 1251898** (desplegado el 16-nov con OK de Héctor en cada paso).
+
+- **Rediseño "Oro" y navegación nueva (#116):** `etapa1/foundations` pasó a `main` el 14-nov; logo de escudo con leones el 15-nov.
+- **Punto de partida por robot (#117):** tabla de historial de 3 temporadas precalculada; pronóstico desde la Q1. Desplegado (`6f26f47`).
+- **Todo con la API oficial de FIRST + base FRC (#118):** archivo FTC 2019–2026 propio, reportes y RP recalibrados desde FIRST (`oracle-calibration` 74.4 %), cliente FRC v3, reglas REBUILT, Oracle 3v3 y `/frc`. La API de FRC rechazaba conexiones: hotfix `40231a7` (circuit breaker de 8 s). FRC queda en pausa por decisión de Héctor.
+- **Consola de superadmin (#119):** `/admin` con estado de integraciones (sin exponer secretos), feature flags en `app_config/global` y bitácora `admin_audit`.
+- **Salud del robot (#120):** los equipos suben los CSV de su robot desde la laptop (E301), PRIDE los analiza en el navegador (brownout, voltaje bajo, motor forzado, encoder sin señal, loop lento, tendencias) y los guarda privados por equipo. Piloto con el `MotorDiagnosticsLogger` de 30311; spec para la librería MIT de los alumnos en `docs/architecture/pride-log-v1.md`.
+
+**Método:** el hilo principal hizo núcleo puro, reglas y servicio; `mecanico` la UI; `revisor` encontró 2 bugs reales antes del commit (borrado inconsistente entre Storage y Firestore, truncado silencioso de logs largos) y se corrigieron. Gate: tsc 0, lint limpio, 694 tests, 40 de reglas.
+
+**Pendientes:** `docs/PENDING.md` (piloto real de 30311 antes de MXMOQ 27–28 nov, FRC en pausa, revocar token viejo de FTC).

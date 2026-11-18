@@ -1,12 +1,12 @@
 # Pendientes — PRIDE
 
-**Última actualización:** 13 nov 2026 (sesión 21 — temporada BIOBUZZ, caché Firestore, plan de apertura pública; decisiones #86–#98)
+**Última actualización:** 18 nov 2026 (sesión 22: FIRST-only + base FRC #118, consola superadmin #119 y Salud del robot #120, todo desplegado; producción = `main` 1251898)
 **Premier Event objetivo:** julio 2026 — ✅ CUMPLIDO (FPEMX, ver `docs/memory/history.md` sesión 15)
 
 ## 🩺 Salud del robot (#120, 16-nov-2026) — `/robot`, spec `docs/architecture/pride-log-v1.md`
 
-- **Hecho en `etapa1/foundations`:** análisis en navegador (`lib/robot-logs/`), reglas privadas por equipo (Firestore + Storage, con tests), UI (subir, detalle, tendencias), flag `robotHealth`.
-- **Para desplegar (con OK):** primero `firebase deploy --only firestore:rules,storage`, después App Hosting.
+- **Desplegado el 16-nov** (reglas Firestore + Storage, luego App Hosting; `main` 1251898): análisis en navegador (`lib/robot-logs/`), reglas privadas por equipo (Firestore + Storage, con tests), UI (subir, detalle, tendencias), flag `robotHealth`.
+- **Falta:** prueba con sesión iniciada en producción (subir los 5 CSV sintéticos, ver tendencias y confirmar que otro equipo no ve nada).
 - **Piloto 30311 antes de MXMOQ (27–28 nov):** pedir un `motor_diag_*.csv` real de una práctica y calibrar umbrales.
 - **Librería `pride-telemetry`** (MIT, alumnos + Héctor): repo aparte; leer `meta.json` en PRIDE cuando exista.
 - **Seguimiento de la revisión:**
@@ -26,7 +26,9 @@
   - cliente FRC v3;
   - reglas REBUILT;
   - Oracle FRC (3 robots, serpiente, final al mejor de 3).
-- **Bloqueado por Héctor:** token de la API de FRC en https://frc-events.firstinspires.org/services/API. Va en `.env.local` y en los secretos de App Hosting.
+- **Desplegado el 16-nov** (`main` 4de05d3 + hotfix `40231a7`, circuit breaker de 8 s).
+- **En pausa por decisión de Héctor (16-nov).** Los secretos `FRC_API_*` ya están en Secret Manager, pero la API de FRC rechazaba conexiones. Retomar con `scripts/frc-verify.mjs`.
+- **Pendiente de Héctor:** revocar el token viejo de FTC.
 - **Siguiente:**
   - rutas `/frc/*` y UI;
   - archivo FRC 2023–2026 y calibración (necesitan el token);
