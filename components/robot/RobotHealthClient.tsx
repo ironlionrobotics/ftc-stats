@@ -15,11 +15,13 @@ import { countFindings, formatDuration, isKnownLevel, matchCode, teamNumberOf } 
 
 // Recharts only loads when the Trends tab is opened.
 const TrendsView = dynamic(() => import("./TrendsView"), { ssr: false });
+// Iron Health report (iron-health.json from the team's laptop script), opened in the browser.
+const IronHealthReport = dynamic(() => import("./IronHealthReport"), { ssr: false });
 
 /** Minimal, serializable schedule row used to pick the match of an upload. */
 export interface ScheduleLite { level: string; number: number; teams: number[] }
 
-type TabId = "runs" | "trends" | "upload";
+type TabId = "runs" | "trends" | "upload" | "report";
 
 /**
  * Robot health (#120): CSV logs the team exported from its robot, analyzed in
@@ -54,6 +56,7 @@ function RobotHealth({ season, orgId, uid, activeEvent, schedule }: {
         { id: "runs", label: t("tabRuns", { n: logs?.length ?? 0 }) },
         { id: "trends", label: t("tabTrends") },
         { id: "upload", label: t("tabUpload") },
+        { id: "report", label: t("tabReport") },
     ];
 
     return (
@@ -69,6 +72,7 @@ function RobotHealth({ season, orgId, uid, activeEvent, schedule }: {
             </div>
             {tab === "runs" && <Runs logs={logs} onUpload={() => setTab("upload")} />}
             {tab === "trends" && (logs === null ? <Skeleton className="h-48 w-full" /> : <TrendsView logs={logs} />)}
+            {tab === "report" && <IronHealthReport />}
             {tab === "upload" && (
                 <LogUpload season={season} orgId={orgId} uid={uid} activeEvent={activeEvent} schedule={schedule} onUploaded={() => setTab("runs")} />
             )}

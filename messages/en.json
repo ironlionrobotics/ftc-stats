@@ -698,7 +698,7 @@
       "allEvents": "All events",
       "about": "About PRIDE",
       "frc": "FRC",
-      "robot": "Robot health"
+      "robot": "Iron Health"
     },
     "aria": {
       "primary": "Main navigation",
@@ -2381,7 +2381,7 @@
     "unreachable": "Could not reach FIRST's FRC API. Try again in a moment."
   },
   "RobotHealth": {
-    "title": "Robot health",
+    "title": "Iron Health",
     "subtitle": "Upload your robot's CSV logs and PRIDE analyzes them in your browser: battery, jammed motors, encoders and trends across runs. Private: only your team sees them.",
     "signIn": "Sign in with your team to upload robot logs.",
     "needTeam": "Register your team (or join with a code) to use Robot health.",
@@ -2417,7 +2417,7 @@
     "uploadErrors": {
       "empty": "The file is empty.",
       "tooManyColumns": "It has too many columns.",
-        "tooManyRows": "It has more than 20,000 rows: log at a lower rate (5 Hz is enough) or split the file.",
+      "tooManyRows": "It has more than 20,000 rows: log at a lower rate (5 Hz is enough) or split the file.",
       "noRows": "It has no data rows.",
       "unknownFormat": "Unrecognized format: use PRIDE Log v1, motor_diag or the DECODE match_log.",
       "noTime": "The time column was not found."
@@ -2522,6 +2522,155 @@
       "loopRise": "Maximum loop {value} ms, more than double the usual ({baseline} ms).",
       "encoderLost": "{device}: its encoder stopped responding (it moved in earlier runs). Check the encoder cable."
     },
-    "runIndex": "Run"
+    "runIndex": "Run",
+    "tabReport": "Iron Health report",
+    "ironTitle": "Full Iron Health report",
+    "ironIntro": "The Iron Health script reads ALL the robot logs on your laptop (summary, motors, shooter, shots and Pinpoint) and writes iron-health.json. Open it here to see the whole day or event.",
+    "ironDrop": "Drop iron-health.json here",
+    "ironChoose": "or click to choose it",
+    "ironPrivacy": "The file is read in this browser only: it is not uploaded or stored.",
+    "ironErrors": {
+      "notJson": "Not a valid JSON file.",
+      "notIronHealth": "Not an Iron Health report.",
+      "newerVersion": "The report comes from a newer script version: update PRIDE.",
+      "noRuns": "The report has no runs.",
+      "tooBig": "The file is larger than 25 MB."
+    },
+    "ironGenerated": "Generated {date} · {runs} runs · analysis v{version}",
+    "ironClose": "Close",
+    "ironFilters": {
+      "from": "From",
+      "to": "To",
+      "kind": "Kind",
+      "all": "all",
+      "auto": "autonomous",
+      "teleop": "TeleOp",
+      "opmode": "OpMode",
+      "status": "Status",
+      "short": "show short runs (STOP)"
+    },
+    "ironTiles": {
+      "runs": "Runs",
+      "ok": "No findings",
+      "warn": "Check",
+      "fail": "Can lose a match",
+      "vmin": "Median Vmin",
+      "sag": "median sag {v} V",
+      "shots": "Shots",
+      "recovery": "recovery {s} s"
+    },
+    "ironCharts": {
+      "battery": "Battery",
+      "batteryNote": "Start and minimum voltage per run. Lines: 8.5 V (low) and 7.5 V (brownout).",
+      "start": "Start",
+      "min": "Minimum",
+      "friction": "Flywheel friction",
+      "frictionNote": "Current needed to hold a steady speed. If it rises at the same speed: bearing, belt or rub.",
+      "loop": "Robot loop",
+      "loopNote": "Average and maximum per run.",
+      "avg": "Average",
+      "max": "Maximum",
+      "tags": "Limelight while shooting",
+      "tagsNote": "% of the firing time with a HIVE tag in view.",
+      "tagPct": "Tags %"
+    },
+    "ironFindingsTitle": "Findings",
+    "ironFindingsNote": "Runs affected. Tap one to filter the runs.",
+    "ironFindingsEmpty": "No findings",
+    "ironFaultsTitle": "Faults raised on the robot",
+    "ironFaultsNote": "What RobotHealth detected during each run.",
+    "ironFaultsEmpty": "None",
+    "ironRunsTitle": "Runs ({n})",
+    "ironRunsEmpty": "No runs match these filters",
+    "ironCols": {
+      "time": "Time",
+      "opmode": "OpMode",
+      "loop": "Loop",
+      "shots": "Shots",
+      "status": "Status",
+      "findings": "Findings",
+      "fault": "Fault",
+      "runs": "Runs",
+      "times": "Times"
+    },
+    "ironDetail": {
+      "battery": "Battery",
+      "loop": "Loop avg / max",
+      "shots": "Shots · recovery",
+      "limelight": "Tags while shooting",
+      "indexer": "Indexer",
+      "indexerValue": "{stops} stops · {unjams} unjams",
+      "steady": "Steady A",
+      "at": "at {s} s"
+    },
+    "ironCodes": {
+      "brownout": "Brownout",
+      "lowVoltage": "Sustained low voltage",
+      "highSag": "High voltage sag",
+      "sagRise": "Sag larger than before",
+      "batteryStartLow": "Battery not charged",
+      "sustainedCurrent": "Sustained current",
+      "encoderLost": "Encoder lost",
+      "deadFlywheelMotor": "Flywheel motor without current",
+      "indexerJam": "Indexer jammed",
+      "slowLoop": "Slow loop",
+      "loopRise": "Loop slower than before",
+      "slowRecovery": "Flywheel slow to recover",
+      "limelightNoFrames": "Limelight without image",
+      "limelightFewTags": "Limelight without tags while shooting",
+      "pinpointFault": "Pinpoint faults",
+      "pinpointSlow": "Slow Pinpoint",
+      "odometryOnWheels": "Autonomous ended without Pinpoint",
+      "robotFault": "Robot fault",
+      "currentRise": "Current higher than before",
+      "frictionRise": "Flywheel friction up"
+    },
+    "ironSystems": {
+      "title": "By system",
+      "note": "Runs with findings in each system (with the filters above). Tap one to show only those runs.",
+      "names": {
+        "battery": "Battery",
+        "drive": "Drivetrain (4 wheels)",
+        "flywheel": "Flywheel (P and N)",
+        "intake": "Intake",
+        "indexer": "Indexer",
+        "limelight": "Limelight",
+        "pinpoint": "Pinpoint",
+        "robot": "Loop / software"
+      },
+      "metric": {
+        "battery": "median Vmin",
+        "drive": "median wheel p95",
+        "flywheel": "steady P / N (friction)",
+        "intake": "median p95",
+        "indexer": "jam stops",
+        "limelight": "tags while shooting (median)",
+        "pinpoint": "median in autonomous",
+        "robot": "average loop (median)"
+      }
+    },
+    "ironMotor": {
+      "title": "By motor",
+      "note": "p95 = current the motor stays under 95 % of the time (its typical high load). Steady = current at a constant speed (friction, flywheel only). Encoder still = runs drawing current with the encoder unchanged. Tap a motor to see its trend and findings.",
+      "empty": "No motor logs in these runs",
+      "motor": "Motor",
+      "p95Median": "Median p95",
+      "p95Last": "Last p95",
+      "peakMax": "Max peak",
+      "steady": "Steady",
+      "encoderStill": "Encoder still",
+      "sustained": "Sustained current",
+      "currentTitle": "{name}: current per run",
+      "currentNote": "p95, mean and peak of each run.",
+      "mean": "Mean",
+      "peak": "Peak",
+      "frictionTitle": "{name}: friction",
+      "frictionNote": "Current at a constant speed; compare it at the same speed.",
+      "loadTitle": "{name}: time under load",
+      "loadNote": "Seconds above 1 A in each run.",
+      "loaded": "Under load",
+      "findingsTitle": "{name} findings ({n})",
+      "lasted": "lasted {s} s"
+    }
   }
 }
