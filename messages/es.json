@@ -698,7 +698,7 @@
       "allEvents": "Todos los eventos",
       "about": "Acerca de PRIDE",
       "frc": "FRC",
-      "robot": "Salud del robot"
+      "robot": "Iron Health"
     },
     "aria": {
       "primary": "Navegación principal",
@@ -2381,7 +2381,7 @@
     "unreachable": "No se pudo contactar la API de FIRST para FRC. Inténtalo de nuevo en un momento."
   },
   "RobotHealth": {
-    "title": "Salud del robot",
+    "title": "Iron Health",
     "subtitle": "Sube los logs CSV de tu robot y PRIDE los analiza en tu navegador: baterías, motores atascados, encoders y tendencias entre corridas. Privado: solo tu equipo los ve.",
     "signIn": "Inicia sesión con tu equipo para subir logs del robot.",
     "needTeam": "Registra tu equipo (o únete con un código) para usar Salud del robot.",
@@ -2417,7 +2417,7 @@
     "uploadErrors": {
       "empty": "El archivo está vacío.",
       "tooManyColumns": "Tiene demasiadas columnas.",
-        "tooManyRows": "Tiene más de 20 000 filas: graba a menor frecuencia (5 Hz basta) o divide el archivo.",
+      "tooManyRows": "Tiene más de 20 000 filas: graba a menor frecuencia (5 Hz basta) o divide el archivo.",
       "noRows": "No tiene filas de datos.",
       "unknownFormat": "Formato no reconocido: usa PRIDE Log v1, motor_diag o el match_log de DECODE.",
       "noTime": "No se encontró la columna de tiempo."
@@ -2522,6 +2522,155 @@
       "loopRise": "Loop máximo {value} ms, más del doble de lo normal ({baseline} ms).",
       "encoderLost": "{device}: su encoder dejó de responder (en corridas anteriores sí se movía). Revisa el cable del encoder."
     },
-    "runIndex": "Corrida"
+    "runIndex": "Corrida",
+    "tabReport": "Reporte Iron Health",
+    "ironTitle": "Reporte completo de Iron Health",
+    "ironIntro": "El script de Iron Health lee en tu laptop TODOS los logs del robot (resumen, motores, shooter, tiros y Pinpoint) y escribe iron-health.json. Ábrelo aquí para ver el día o el evento completo.",
+    "ironDrop": "Arrastra aquí iron-health.json",
+    "ironChoose": "o haz clic para elegirlo",
+    "ironPrivacy": "El archivo se lee solo en este navegador: no se sube ni se guarda.",
+    "ironErrors": {
+      "notJson": "No es un JSON válido.",
+      "notIronHealth": "No es un reporte de Iron Health.",
+      "newerVersion": "El reporte es de una versión más nueva del script: actualiza PRIDE.",
+      "noRuns": "El reporte no tiene corridas.",
+      "tooBig": "El archivo pesa más de 25 MB."
+    },
+    "ironGenerated": "Generado {date} · {runs} corridas · análisis v{version}",
+    "ironClose": "Cerrar",
+    "ironFilters": {
+      "from": "Desde",
+      "to": "Hasta",
+      "kind": "Tipo",
+      "all": "todos",
+      "auto": "autónomo",
+      "teleop": "TeleOp",
+      "opmode": "OpMode",
+      "status": "Estado",
+      "short": "ver corridas cortas (STOP)"
+    },
+    "ironTiles": {
+      "runs": "Corridas",
+      "ok": "Sin hallazgos",
+      "warn": "Revisar",
+      "fail": "Pueden perder un partido",
+      "vmin": "Vmin mediana",
+      "sag": "caída mediana {v} V",
+      "shots": "Tiros",
+      "recovery": "recuperación {s} s"
+    },
+    "ironCharts": {
+      "battery": "Batería",
+      "batteryNote": "Voltaje al empezar y mínimo por corrida. Líneas: 8.5 V (bajo) y 7.5 V (brownout).",
+      "start": "Al empezar",
+      "min": "Mínimo",
+      "friction": "Fricción del volante",
+      "frictionNote": "Corriente para sostener velocidad constante. Si sube a la misma velocidad: balero, banda o roce.",
+      "loop": "Loop del robot",
+      "loopNote": "Promedio y máximo por corrida.",
+      "avg": "Promedio",
+      "max": "Máximo",
+      "tags": "Limelight al disparar",
+      "tagsNote": "% del tiempo disparando con una etiqueta del HIVE a la vista.",
+      "tagPct": "Tags %"
+    },
+    "ironFindingsTitle": "Hallazgos",
+    "ironFindingsNote": "Corridas afectadas. Toca uno para filtrar las corridas.",
+    "ironFindingsEmpty": "Sin hallazgos",
+    "ironFaultsTitle": "Fallas que levantó el robot",
+    "ironFaultsNote": "Lo que RobotHealth detectó durante cada corrida.",
+    "ironFaultsEmpty": "Ninguna",
+    "ironRunsTitle": "Corridas ({n})",
+    "ironRunsEmpty": "No hay corridas con estos filtros",
+    "ironCols": {
+      "time": "Hora",
+      "opmode": "OpMode",
+      "loop": "Loop",
+      "shots": "Tiros",
+      "status": "Estado",
+      "findings": "Hallazgos",
+      "fault": "Falla",
+      "runs": "Corridas",
+      "times": "Veces"
+    },
+    "ironDetail": {
+      "battery": "Batería",
+      "loop": "Loop prom / máx",
+      "shots": "Tiros · recuperación",
+      "limelight": "Tags al disparar",
+      "indexer": "Indexer",
+      "indexerValue": "{stops} paros · {unjams} destrabes",
+      "steady": "Estable A",
+      "at": "a los {s} s"
+    },
+    "ironCodes": {
+      "brownout": "Brownout",
+      "lowVoltage": "Voltaje bajo sostenido",
+      "highSag": "Caída de voltaje alta",
+      "sagRise": "Caída mayor que antes",
+      "batteryStartLow": "Batería no cargada",
+      "sustainedCurrent": "Corriente sostenida",
+      "encoderLost": "Encoder perdido",
+      "deadFlywheelMotor": "Motor del volante sin corriente",
+      "indexerJam": "Indexer atorado",
+      "slowLoop": "Loop lento",
+      "loopRise": "Loop más lento que antes",
+      "slowRecovery": "Volante tarda en recuperar",
+      "limelightNoFrames": "Limelight sin imagen",
+      "limelightFewTags": "Limelight sin tags al disparar",
+      "pinpointFault": "Pinpoint con fallas",
+      "pinpointSlow": "Pinpoint lenta",
+      "odometryOnWheels": "Autónomo terminó sin Pinpoint",
+      "robotFault": "Falla del robot",
+      "currentRise": "Corriente mayor que antes",
+      "frictionRise": "Fricción del volante subió"
+    },
+    "ironSystems": {
+      "title": "Por sistema",
+      "note": "Corridas con hallazgos en cada sistema (con los filtros de arriba). Toca uno para ver solo esas corridas.",
+      "names": {
+        "battery": "Batería",
+        "drive": "Tracción (4 ruedas)",
+        "flywheel": "Volante (P y N)",
+        "intake": "Intake",
+        "indexer": "Indexer",
+        "limelight": "Limelight",
+        "pinpoint": "Pinpoint",
+        "robot": "Loop / software"
+      },
+      "metric": {
+        "battery": "Vmin mediana",
+        "drive": "p95 mediana de las ruedas",
+        "flywheel": "estable P / N (fricción)",
+        "intake": "p95 mediana",
+        "indexer": "paros por atoramiento",
+        "limelight": "tags al disparar (mediana)",
+        "pinpoint": "mediana en autónomos",
+        "robot": "loop promedio (mediana)"
+      }
+    },
+    "ironMotor": {
+      "title": "Por motor",
+      "note": "p95 = corriente que el motor no rebasa el 95 % del tiempo (su carga típica alta). Estable = corriente a velocidad constante (fricción, solo volante). Encoder quieto = corridas en que jaló corriente y su encoder no cambió. Toca un motor para ver su tendencia y sus hallazgos.",
+      "empty": "Sin logs de motores en estas corridas",
+      "motor": "Motor",
+      "p95Median": "p95 mediana",
+      "p95Last": "p95 última",
+      "peakMax": "Pico máx",
+      "steady": "Estable",
+      "encoderStill": "Encoder quieto",
+      "sustained": "Corriente sostenida",
+      "currentTitle": "{name}: corriente por corrida",
+      "currentNote": "p95, media y pico de cada corrida.",
+      "mean": "Media",
+      "peak": "Pico",
+      "frictionTitle": "{name}: fricción",
+      "frictionNote": "Corriente a velocidad constante; compárala a la misma velocidad.",
+      "loadTitle": "{name}: tiempo con carga",
+      "loadNote": "Segundos con más de 1 A en cada corrida.",
+      "loaded": "Con carga",
+      "findingsTitle": "Hallazgos de {name} ({n})",
+      "lasted": "duró {s} s"
+    }
   }
 }
